@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account logged in with Mobile & 4-digit PIN",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "mobile": { "type": "string", "maxLength": 10 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["Admin", "Staff"] },
+        "pin": { "type": "string", "maxLength": 4 },
+        "rememberMe": { "type": "boolean" }
+      },
+      "required": ["uid", "mobile", "name", "role", "pin"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Water Purifier equipment or spare part in stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 150 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 50 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 20 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "sku": { "type": "string", "maxLength": 50 },
+        "location": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "brand", "category", "quantity", "unit", "purchasePrice", "sellingPrice", "lowStockThreshold"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "History log entry for every stock movement (IN or OUT)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "unit": { "type": "string" },
+        "type": { "type": "string", "enum": ["IN", "OUT"] },
+        "quantity": { "type": "number" },
+        "previousQty": { "type": "number" },
+        "newQty": { "type": "number" },
+        "reason": { "type": "string" },
+        "referenceNo": { "type": "string" },
+        "notes": { "type": "string" },
+        "userName": { "type": "string" },
+        "userMobile": { "type": "string" },
+        "userRole": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "productId", "productName", "type", "quantity", "previousQty", "newQty", "reason", "userName", "userRole", "timestamp"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance punch record for worker",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userUid": { "type": "string" },
+        "userName": { "type": "string" },
+        "userMobile": { "type": "string" },
+        "userRole": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "punchInTime": { "type": "string" },
+        "punchOutTime": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "userUid", "userName", "date", "status"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Customer database entry with AMC contract and GPS location",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "waterPurifierModel": { "type": "string" },
+        "installDate": { "type": "string" },
+        "amcStartDate": { "type": "string" },
+        "amcExpiryDate": { "type": "string" },
+        "amcAmount": { "type": "number" }
+      },
+      "required": ["id", "name", "phone", "address"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Mobile and PIN authenticated user accounts synchronized with Firebase"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection storing all water purifier products and spare inventory"
+    },
+    "/stock_history/{movementId}": {
+      "schema": "StockMovement",
+      "description": "Real-time audit log collection of every stock movement"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Daily staff attendance and punch records"
+    },
+    "/customers/{customerId}": {
+      "schema": "CustomerRecord",
+      "description": "Customer directory with AMC details"
+    }
+  }
+}

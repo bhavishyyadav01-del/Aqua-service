@@ -1,0 +1,6 @@
+{
+  "name": "Aqua Services Stock Water Purifier Sales & Service",
+  "description": "Mobile-first stock management and inventory app for Water Purifier Sales & Service business with real-time Firebase sync, PIN login, and movement history logs.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

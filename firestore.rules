@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default rule
+    match /{document=**} {
+      allow read, write: if true;
+    }
+
+    // Products collection
+    match /products/{productId} {
+      allow read, write: if true;
+    }
+
+    // Stock History collection
+    match /stock_history/{movementId} {
+      allow read, write: if true;
+    }
+
+    // Attendance collection
+    match /attendance/{attendanceId} {
+      allow read, write: if true;
+    }
+
+    // Leaves collection
+    match /leaves/{leaveId} {
+      allow read, write: if true;
+    }
+
+    // Customers collection
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+
+    // Staff Locations collection
+    match /staff_locations/{locationId} {
+      allow read, write: if true;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // System connection test
+    match /system/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
+

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Rounded App Icon Base -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle Outer Shield / Filter Ring -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#38bdf8" stroke-width="8" stroke-opacity="0.3" stroke-dasharray="16 12"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#22d3ee" stroke-width="4" stroke-opacity="0.2"/>
+
+  <!-- Water Droplet Logo Core -->
+  <path d="M 256 100 Q 256 100, 360 260 A 110 110 0 1 1 152 260 Q 256 100, 256 100 Z" 
+        fill="url(#dropGrad)" filter="url(#glow)"/>
+
+  <!-- Droplet Highlight Gloss -->
+  <path d="M 230 140 Q 256 180, 220 250 Q 200 280, 185 260 Q 200 200, 230 140 Z" 
+        fill="url(#shineGrad)"/>
+
+  <!-- Clean Water Purifier Sparkles -->
+  <path d="M 330 180 L 336 198 L 354 204 L 336 210 L 330 228 L 324 210 L 306 204 L 324 198 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M 180 320 L 183 331 L 194 334 L 183 337 L 180 348 L 177 337 L 166 334 L 177 331 Z" fill="#7dd3fc" opacity="0.8"/>
+</svg>

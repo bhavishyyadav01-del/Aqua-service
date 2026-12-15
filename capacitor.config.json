@@ -1,0 +1,8 @@
+{
+  "appId": "com.aquaservices.app",
+  "appName": "Aqua Services",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
